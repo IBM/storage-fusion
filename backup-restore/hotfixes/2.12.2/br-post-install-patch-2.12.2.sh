@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run this script on hub and spoke clusters to apply the latest hotfixes for 2.12.2 release.
 HOTFIX_NUMBER=5
-EXPECTED_VERSION=2.14.0
+EXPECTED_VERSION=2.12.2
 IMAGE_SOURCE="br-2.12.2patch-offline-mirror.sh"
 
 patch_usage() {
@@ -189,7 +189,7 @@ EOF
     echo "Patching role transaction-manager in ${BR_NS} ..."
     oc get role transaction-manager -n "${BR_NS}" -o yaml >"${DIR}/transaction-manager-role.save.yaml"
     [ -z "$DRY_RUN" ] && echo -e "$(cat "${DIR}/transaction-manager-role.save.yaml")\n${TM_ROLES}" | oc apply -n ${BR_NS} -f -
-    [ -z "$DRY_RUN" ] && echo -e "$(cat "${DIR}/transaction-manager-role.save.yaml")\n${TM_ROLES}" >"${DIR}/transaction-manager-role.patch.yaml"
+    [ -z "$DRY_RUN"] && echo -e "$(cat "${DIR}/transaction-manager-role.save.yaml")\n${TM_ROLES}" >"${DIR}/transaction-manager-role.patch.yaml"
 }
 
 check_for_required_dependencies() {
