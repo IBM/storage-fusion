@@ -6,7 +6,15 @@ This document lists all hotfixes available for IBM Storage Fusion Backup & Resto
 
 Hotfixes are cumulative patches that address specific issues in the Backup & Restore component. Each hotfix builds upon previous fixes and should be applied to both hub and spoke clusters.
 
-## Hotfix hotfix-2.12.2.4 (Latest)
+## Hotfix hotfix-2.12.2.5 (Latest)
+
+**Release Date:** December 11th, 2026
+
+### Issues Fixed
+
+1. Backup includes VolumeSnapshotContent resources that should be excluded
+
+## Hotfix hotfix-2.12.2.4
 
 **Release Date:** July 21th, 2026
 
@@ -37,7 +45,7 @@ Hotfixes are cumulative patches that address specific issues in the Backup & Res
 1. **Handle transient network failure in check hook**
 2. **Second hotfix for issue: Handle transient network failure in check hook**
 
-# Hotfix hotfix-2.12.2.1 
+# Hotfix hotfix-2.12.2.1
 
 **Release Date:** May 7th, 2026
 
@@ -51,8 +59,8 @@ Hotfixes are cumulative patches that address specific issues in the Backup & Res
 
 Before applying the hotfix, download the following files:
 
-- [`br-post-install-patch-2.12.2.sh`](br-post-install-patch-2.12.2.sh) 
-- [`br-2.12.2patch-offline-mirror.sh`](br-2.12.2patch-offline-mirror.sh) 
+- [`br-post-install-patch-2.12.2.sh`](br-post-install-patch-2.12.2.sh)
+- [`br-2.12.2patch-offline-mirror.sh`](br-2.12.2patch-offline-mirror.sh)
 
 ### Installation Steps
 
@@ -67,7 +75,7 @@ If your environment does not have direct internet access, mirror the hotfix imag
   ```bash
   # Login to IBM Container Registry
   podman login cp.icr.io
-  
+
   # Login to your local registry
   podman login <YOUR_LOCAL_REGISTRY>
   ```

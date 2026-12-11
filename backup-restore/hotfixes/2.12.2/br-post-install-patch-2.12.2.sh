@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run this script on hub and spoke clusters to apply the latest hotfixes for 2.12.2 release.
-HOTFIX_NUMBER=4
+HOTFIX_NUMBER=5
 EXPECTED_VERSION=2.12.2
 IMAGE_SOURCE="br-2.12.2patch-offline-mirror.sh"
 
@@ -333,10 +333,10 @@ fi
 patch_tm_clusterrole() {
     TMCLUSTERROLE=transaction-manager-$BR_NS
     echo "Patching $TMCLUSTERROLE clusterrole..."
-    
+
     # Get the ClusterRole as JSON and backup
     oc get clusterrole ${TMCLUSTERROLE} -o json > "$DIR/clusterrole-$TMCLUSTERROLE-backup.json"
-    
+
     # Use jq to:
     # 1. Remove "namespaces" from all resources arrays
     # 2. Remove rules with empty resources arrays
@@ -357,22 +357,22 @@ patch_tm_clusterrole() {
         "verbs": ["get", "list", "update", "create", "patch", "watch"]
       }]
     ' "$DIR/clusterrole-$TMCLUSTERROLE-backup.json" > "$DIR/clusterrole-$TMCLUSTERROLE-filtered.json"
-    
+
     if [ $? -ne 0 ]; then
         echo "ERROR: Failed to process ClusterRole with jq"
         return 1
     fi
-    
+
     # Replace the ClusterRole
     oc replace -f "$DIR/clusterrole-$TMCLUSTERROLE-filtered.json"
-    
+
     if [ $? -ne 0 ]; then
         echo "ERROR: Failed to replace ClusterRole"
         return 1
     fi
-    
+
     echo "Successfully patched $TMCLUSTERROLE clusterrole"
-    
+
     # Validation: Check that namespaces doesn't appear with delete verb
     echo "Validating namespaces permissions..."
     if oc get clusterrole ${TMCLUSTERROLE} -o json | \
