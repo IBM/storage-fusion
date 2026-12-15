@@ -302,14 +302,14 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
 
 1. Prepare Fusion for backup. If you have not already done so, follow the procedures to achieve the following:
 
-    - Create a [backup storage location](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=machines-backup-storage-locations).
-    - Create a [backup policy](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=policies-creating-backup-policy).
-    - Create a policy assignment by [assigning the policy to the application](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=policies-managing-backup-policy).
+    - Create a [backup storage location](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=machines-backup-storage-locations).
+    - Create a [backup policy](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=policies-creating-backup-policy).
+    - Create a policy assignment by [assigning the policy to the application](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=policies-managing-backup-policy).
     
-    *Refer to https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=restore-backup-your-workloads.*
+    *Refer to https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=restore-backup-your-workloads.*
 
 
-1. On Fusion, after [assigning a backup policy to the application](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=policies-managing-backup-policy).
+1. On Fusion, after [assigning a backup policy to the application](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=policies-managing-backup-policy).
 patch the policy assignment to point to the parent recipe:
   
     - Identify the policy assignment's name:
@@ -339,7 +339,7 @@ patch the policy assignment to point to the parent recipe:
 
         Where "POLICY-ASSIGNMENT-NAME" is the name of the PolicyAssignment CR (see immediate step above).
 
-1. In the Fusion console, follow the procedure to [initiate an on-demand backup](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=machines-running-demand-backups), or let the backup policy schedule it for you.
+1. In the Fusion console, follow the procedure to [initiate an on-demand backup](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=machines-running-demand-backups), or let the backup policy schedule it for you.
 
 
 ----
@@ -473,7 +473,7 @@ AI Service ansible overview: https://ibm-mas.github.io/ansible-devops/playbooks/
 
 1. Verify that the namespaces `cert-manager`, `grafana` and `redhat-marketplace` exist or have not been deleted. If any of these namespaces are missing, refer to step 1 from the "Restore to an alternative cluster" section below.
 
-1. In the Fusion console, follow [Restoring an application](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=machines-restoring-application) procedure to initiate a restore.
+1. In the Fusion console, follow [Restoring an application](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=machines-restoring-application) procedure to initiate a restore.
 
 
 ### Restore to an alternative cluster
@@ -490,7 +490,7 @@ AI Service ansible overview: https://ibm-mas.github.io/ansible-devops/playbooks/
  
 1. Some recipes rely on variables that need to be set before appling the recipe. For these variables, edit the `maximo_env.sh` script to set these variables to make the necessary modifications according to your configuration. 
  
-1. On the Fusion console, follow [the procedure to kick off a restore](https://www.ibm.com/docs/en/fusion-software/2.13.0?topic=machines-restoring-application).
+1. On the Fusion console, follow [the procedure to kick off a restore](https://www.ibm.com/docs/en/fusion-software/2.14.x?topic=machines-restoring-application).
 
 
 ## Post-Restore Tasks
