@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run this script on hub and spoke clusters to apply the latest hotfixes for 2.12.2 release.
-HOTFIX_NUMBER=5
+HOTFIX_NUMBER=6
 EXPECTED_VERSION=2.12.2
 IMAGE_SOURCE="br-2.12.2patch-offline-mirror.sh"
 
