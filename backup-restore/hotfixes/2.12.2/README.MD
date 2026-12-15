@@ -6,7 +6,15 @@ This document lists all hotfixes available for IBM Storage Fusion Backup & Resto
 
 Hotfixes are cumulative patches that address specific issues in the Backup & Restore component. Each hotfix builds upon previous fixes and should be applied to both hub and spoke clusters.
 
-## Hotfix hotfix-2.12.2.5 (Latest)
+## Hotfix hotfix-2.12.2.6 (Latest)
+
+**Release Date:** December 15th, 2026
+
+### Issues Fixed
+
+1. OADP 1.4 only: Do not sync VolumeSnapshotContent objects that were mistakenly included in the Velero backup from S3 storage to the OpenShift cluster.
+
+## Hotfix hotfix-2.12.2.5
 
 **Release Date:** December 11th, 2026
 
