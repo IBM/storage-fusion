@@ -53,6 +53,7 @@ Fusion Backup and Restore operator requires AMQ-Streams operator for configuring
 
 \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
 Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
+
 +*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 
@@ -161,6 +162,7 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
 
 \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
 Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
+
 +*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 ## Backup
@@ -295,6 +297,7 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
     
     \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
     Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
+
     +*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 1. Prepare Fusion for backup. If you have not already done so, follow the procedures to achieve the following:
@@ -440,6 +443,7 @@ patch the policy assignment to point to the parent recipe:
 
     \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
     Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
+
     +*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 1. (AIService only) Install and configure OpenDataHub using mas cli on Target cluster.
