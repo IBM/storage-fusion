@@ -238,18 +238,51 @@ in_list() {
 }
 
 # Supported OCP/ODF versions per Fusion major.minor. Usage: matrix_lookup <fusion_mm> hub|spoke|odf
+#
+# How it is used (Check 9):
+#   - Key: the Fusion version INSTALLED on the hub (CSV isf-operator*/spectrum-fusion*), reduced to major.minor
+#     (HUB_FUSION_MM, e.g. 2.12.1 -> 2.12). It is NOT the upgrade target version; it answers "is the hub
+#     currently on a supported OCP/Data Foundation for the Fusion it runs?".
+#   - Column: hub   -> compared with the hub OCP major.minor (HUB_OCP_MM)
+#             odf   -> compared with the hub Data Foundation (odf-operator CSV) major.minor (HUB_ODF_MM)
+#             spoke -> compared with each spoke's OCP major.minor, using the HUB's Fusion version
+#   - Output: a space-separated list of "major.minor" versions; membership is tested with in_list.
+#     An empty result means "Fusion version not in the matrix" (the caller emits a WARN, not a PASS).
+#   - Severity: a version outside its list is a WARN only (it never blocks the upgrade verdict by itself).
+#     The separate spoke-vs-hub OCP skew check (0-2 minors behind the hub) is what produces a STOP.
+#
+# Examples:
+#   matrix_lookup 2.12 hub            -> "4.16 4.17 4.18 4.19 4.20"
+#   Hub on Fusion 2.12.1, OCP 4.19.5  -> "4.19" is in the list         -> PASS
+#   Hub on Fusion 2.12.1, OCP 4.21.0  -> "4.21" is not in the list     -> WARN (unsupported OCP for 2.12)
+#   Hub on Fusion 2.13.0, Data Foundation 4.17.3
+#                                    -> odf list "4.18 4.19 4.20 4.21"  -> WARN (Data Foundation too old)
+#   Spoke on OCP 4.16, hub on Fusion 2.14.0
+#                                    -> spoke list starts at 4.18        -> WARN (spoke OCP not supported)
+#   Hub on Fusion 2.15.0 (not listed) -> matrix_lookup returns ""        -> WARN, support NOT verified
+#
+# Maintenance: add a "<major.minor>:hub|spoke|odf" line per new Fusion release.
+# Limitations: only major.minor is compared (no z-stream rules); one OCP list per release, so hub and spoke
+# are the same for 2.8-2.14; a 5.x OCP version is only matched literally (e.g. "5.1"), see skew note in Check 9.
+#
+# Source for 2.8-2.14: "System requirements" page of each release in IBM documentation
+#   https://www.ibm.com/docs/en/fusion-software/<release>  (Red Hat OpenShift Container Platform and
+#   Fusion Data Foundation version rows). The docs give one OCP list per release, so hub and spoke share it.
+#   2.8 = union of 2.8.0 (4.12-4.15) and 2.8.1 (4.12-4.16). HCI hubs can be narrower (see the currency docs).
 matrix_lookup() {
   case "$1:$2" in
-    2.8:hub|2.8:spoke|2.8:odf)   echo "4.14" ;;
-    2.9:hub)                     echo "4.15 4.16" ;;
-    2.9:spoke)                   echo "4.14 4.15 4.16" ;;
-    2.9:odf)                     echo "4.15 4.16" ;;
-    2.14:hub)                    echo "4.16 4.17" ;;
-    2.14:spoke)                  echo "4.15 4.16 4.17" ;;
-    2.14:odf)                    echo "4.16 4.17" ;;
-    3.0:hub|5.1:hub)             echo "4.18 4.20" ;;
-    3.0:spoke|5.1:spoke)         echo "4.16 4.17 4.18 4.20" ;;
-    3.0:odf|5.1:odf)             echo "4.18 4.20" ;;
+    2.8:hub|2.8:spoke)           echo "4.12 4.13 4.14 4.15 4.16" ;;
+    2.8:odf)                     echo "4.12 4.14 4.15 4.16" ;;
+    2.9:hub|2.9:spoke|2.9:odf)   echo "4.12 4.14 4.15 4.16 4.17" ;;
+    2.10:hub|2.10:spoke|2.10:odf) echo "4.14 4.15 4.16 4.17 4.18" ;;
+    2.11:hub|2.11:spoke|2.11:odf) echo "4.14 4.15 4.16 4.17 4.18 4.19" ;;
+    2.12:hub|2.12:spoke|2.12:odf) echo "4.16 4.17 4.18 4.19 4.20" ;;
+    2.13:hub|2.13:spoke|2.13:odf) echo "4.18 4.19 4.20 4.21" ;;
+    2.14:hub|2.14:spoke|2.14:odf) echo "4.18 4.19 4.20 4.21 4.22" ;;
+    # 3.0/5.1 are unreleased (no IBM docs yet); lists are provisional, 5.1 added to hub/spoke/odf per product direction.
+    3.0:hub|5.1:hub)             echo "4.18 4.20 5.1" ;;
+    3.0:spoke|5.1:spoke)         echo "4.16 4.17 4.18 4.20 5.1" ;;
+    3.0:odf|5.1:odf)             echo "4.18 4.20 5.1" ;;
     *) echo "" ;;
   esac
 }
@@ -464,7 +497,7 @@ note "Hub versions: OCP=${HUB_OCP_VER:-unknown} Fusion=${HUB_FUSION_VER:-unknown
 if [ -z "$HUB_FUSION_MM" ]; then
   note "Hub Fusion operator version could not be determined; release-matrix comparison skipped"
 elif [ -z "$(matrix_lookup "$HUB_FUSION_MM" hub)" ]; then
-  note "Fusion $HUB_FUSION_MM is not in the built-in version matrix; release-matrix comparison skipped"
+  warn "Fusion $HUB_FUSION_MM is not in the built-in version matrix; OCP/Data Foundation support was NOT verified. Check the supported matrix manually"
 else
   if in_list "$HUB_OCP_MM" "$(matrix_lookup "$HUB_FUSION_MM" hub)"; then
     pass "Hub OCP $HUB_OCP_MM is supported for Fusion $HUB_FUSION_MM"
