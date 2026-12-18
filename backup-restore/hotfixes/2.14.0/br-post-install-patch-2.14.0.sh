@@ -108,15 +108,14 @@ set_velero_image() {
     if [[ $OADP_VERSION == *"1.5"* ]]; then
         image=$1
     else
-        echo "Velero image was not updated because OADP version $OADP_VERSION does not match 1.5. Skipped updates."
-        return 0
+        image=$2
     fi
 
     echo "Patching OADP $OADP_VERSION"
 
     if (oc -n "$BR_NS" get dpa velero -o yaml >$DIR/velero.save.yaml); then
         echo "Patching deployment/velero image..."
-        patch="[{\"op\": \"replace\", \"path\": \"/spec/unsupportedOverrides/veleroImageFqin\", \"value\":\"${image}\"}, {\"op\": \"replace\", \"path\": \"/metadata/annotations/veleroforoadp15\", \"value\": \"${image}\"}]"
+        patch="[{\"op\": \"replace\", \"path\": \"/spec/unsupportedOverrides/veleroImageFqin\", \"value\":\"${image}\"}, {\"op\": \"replace\", \"path\": \"/metadata/annotations/veleroforoadp15\", \"value\": \"${oadp_velero_15}\"},{\"op\": \"replace\", \"path\": \"/metadata/annotations/veleroforoadp16\", \"value\": \"${oadp_velero_16}\"}]"
         oc -n "$BR_NS" ${DRY_RUN:+"${DRY_RUN}"} patch dataprotectionapplication.oadp.openshift.io velero --type='json' -p="${patch}" -o yaml >$DIR/velero.patch.yaml
         echo "Velero Deployement is restarting with replacement image"
         oc wait --namespace "$BR_NS" deployment.apps/velero --for=jsonpath='{.status.readyReplicas}'=1
@@ -184,7 +183,8 @@ fi
 
 # update oadp velero
 oadp_velero_15=$(build_icr_path ${BNR_PREFIX} ${OADP_VELERO_15})
-set_velero_image ${oadp_velero_15}
+oadp_velero_16=$(build_icr_path ${BNR_PREFIX} ${OADP_VELERO_16})
+set_velero_image ${oadp_velero_15} ${oadp_velero_16}
 
 hotfix="hotfix-${EXPECTED_VERSION}.${HOTFIX_NUMBER}"
 update_hotfix_configmap ${hotfix}
