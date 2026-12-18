@@ -6,7 +6,15 @@ This document lists all hotfixes available for IBM Storage Fusion Backup & Resto
 
 Hotfixes are cumulative patches that address specific issues in the Backup & Restore component. Each hotfix builds upon previous fixes and should be applied to both hub and spoke clusters.
 
-## Hotfix hotfix-2.14.0.1 (Latest)
+## Hotfix hotfix-2.14.0.2 (Latest)
+
+**Release Date:** December 18th, 2026
+
+### Issues Fixed
+
+1. Extends the Velero executable image replacement to clusters running OADP 1.6, so clearer error messages are provided when a backup or restore operation fails. Hotfix hotfix-2.14.0.1 only replaced the image on OADP 1.5.
+
+## Hotfix hotfix-2.14.0.1
 
 ### Issues Fixed
 

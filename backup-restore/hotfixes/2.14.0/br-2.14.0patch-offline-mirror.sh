@@ -10,6 +10,7 @@ SDS_PREFIX="cp.icr.io/cp/fusion-sds"
 CPOPEN_PREFIX="icr.io/cpopen"
 
 OADP_VELERO_15=fbr-velero15@sha256:020ade4b3bfc086a66bbf413a9118dad32299e01b52a0dc17a5eff8a90c13a65
+OADP_VELERO_16=fbr-velero16@sha256:46b15c1aec601d2971dcd1c8195549ce1dafdbe9179fdad8e6044314e2f1ff1e
 
 #check_cmd:
 # Returns:
@@ -68,6 +69,7 @@ copy_images() {
 
 declare -a IMAGES=(
   $OADP_VELERO_15
+  $OADP_VELERO_16
 )
 
 declare -a FUSIONIMAGES_HCI=(
