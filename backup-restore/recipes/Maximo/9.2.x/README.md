@@ -41,7 +41,7 @@ Fusion Backup and Restore operator requires AMQ-Streams operator for configuring
     - amq-streams
     - ibm-sls
     - mas-core
-    - mas-manage+
+    - mas-manage
     - mas-iot
     - mas-monitor
     - mas-optimizer
@@ -53,8 +53,6 @@ Fusion Backup and Restore operator requires AMQ-Streams operator for configuring
 
 \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
 Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
-
-+*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 
 ## Backup Prerequisites
@@ -106,7 +104,7 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
         core/backup-pre-req-core.sh [--custom-certs]
         ```
     
-    - **mas-manage**+:
+    - **mas-manage**:
     
         ```
         manage/backup-pre-req-manage.sh [--custom-certs]
@@ -164,8 +162,6 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
 \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
 Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
 
-+*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
-
 ## Backup
 
 1. Verify that the Fusion namespace environment variable `$ISF_NAMESPACE` is set. This variable should have been set when you ran `source maximo_env.sh`.
@@ -220,7 +216,7 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
         oc -n $ISF_NAMESPACE apply -f core/maximo-child-core-backup-restore-local.yaml
         ```
     
-    - **mas-manage**+:
+    - **mas-manage**:
     
     
         ```
@@ -298,8 +294,6 @@ Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.
     
     \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
     Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
-
-    +*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 1. Prepare Fusion for backup. If you have not already done so, follow the procedures to achieve the following:
 
@@ -388,7 +382,7 @@ patch the policy assignment to point to the parent recipe:
         core/restore-pre-req-core.sh
         ```
 
-    - **mas-manage**+:
+    - **mas-manage**:
 
         ```
         manage/restore-pre-req-manage.sh
@@ -444,8 +438,6 @@ patch the policy assignment to point to the parent recipe:
 
     \**Predict is only supported for Backup and restore to the same cluster and only for scenarios where the Cloud Pak for Data instance is untouched.
     Backing up and restoring Cloud Pak for Data deployed by Maximo is not supported.*
-
-    +*Recipes for IT, Civil, AIP, ACM, Oil and Gas Utilities and Transportation are still under development and are thus not yet supported.*
 
 1. (AIService only) Install and configure OpenDataHub using mas cli on Target cluster.
 AI Service ansible overview: https://ibm-mas.github.io/ansible-devops/playbooks/aiservice/#overview
